@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auravix Bath Studio | Luxury Tiles, Bathroom Lighting &amp; Renovation</title>
+  <meta name="description" content="Auravix Bath Studio: designer tiles, wall lights and pendant lights, with complete bathroom renovation delivered in 30 days." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- Announcement bar -->
+  <div class="announce">
+    <div class="announce__track" data-announce>
+      <span>Complimentary design consultation &amp; 4 free tile samples</span>
+      <span>No-cost EMI on renovations</span>
+      <span>Visit our Experience Studios in 4 cities</span>
+    </div>
+  </div>
+
+  <!-- Header (centered wordmark, search, icons) -->
+  <header class="header" id="header">
+    <div class="header__top container">
+      <button class="icon-btn burger" aria-label="Open menu" data-open-menu>
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+      <div class="header__left hide-md">
+        <a href="tel:+910000000000" class="util">Call a designer</a>
+        <a href="#studios" class="util">Find a Studio</a>
+      </div>
+      <a href="#top" class="wordmark" aria-label="Auravix Bath Studio home">
+        <span class="wordmark__mono">AV</span>
+        <span class="wordmark__name">AURAVIX BATH STUDIO</span>
+        <span class="wordmark__rule"></span>
+      </a>
+      <div class="header__icons">
+        <button class="icon-btn hide-sm" aria-label="Search" data-focus-search>
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="Open wishlist" data-open-wishlist>
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.8C1.6 7.9 3.7 5 6.8 5c2 0 3.3 1 4.2 2.4C11.9 6 13.2 5 15.2 5c3.1 0 5.2 2.9 3.8 6.2-2 4.4-7 8.8-7 8.8z"/></svg>
+          <span class="count" data-wish-count hidden>0</span>
+        </button>
+        <button class="btn btn--dark btn--sm hide-sm" data-open-consult>Book Site Visit</button>
+      </div>
+    </div>
+    <nav class="mainnav" aria-label="Primary">
+      <div class="container mainnav__inner">
+        <a href="#shop" data-jump-cat="tiles">Tiles</a>
+        <a href="#shop" data-jump-cat="wall">Wall Lights</a>
+        <a href="#shop" data-jump-cat="pendant">Pendant Lights</a>
+        <a href="#bespoke">Bathroom Renovation</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#studios">Studios</a>
+        <a href="#faq">Help</a>
+      </div>
+    </nav>
+    <div class="container searchbar">
+      <label class="search">
+        <input type="search" placeholder="Search tiles, wall lights, pendants…" aria-label="Search the collection" data-search />
+        <button aria-label="Search" data-search-go><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
+      </label>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO carousel -->
+    <section class="hero" aria-roledescription="carousel" aria-label="Featured">
+      <div class="hero__slides" data-hero></div>
+      <button class="hero__arrow hero__arrow--prev" aria-label="Previous slide" data-hero-prev>‹</button>
+      <button class="hero__arrow hero__arrow--next" aria-label="Next slide" data-hero-next>›</button>
+      <div class="hero__dots" data-hero-dots role="tablist" aria-label="Choose slide"></div>
+    </section>
+
+    <!-- Explore by collection -->
+    <section class="section">
+      <div class="container">
+        <header class="title">
+          <h2>Explore by Collection</h2>
+          <p>From hand-finished tiles to sculpted wall lights and statement pendants: pieces chosen to make every bathroom feel like a retreat.</p>
+        </header>
+        <div class="collections" data-collections></div>
+      </div>
+    </section>
+
+
+    <!-- Shop -->
+    <section class="section" id="shop">
+      <div class="container">
+        <header class="title">
+          <h2>Shop the Studio</h2>
+          <p>Every piece is bathroom-ready: slip-rated tiles and IP44+ damp-rated lighting, available on its own or as part of a renovation.</p>
+        </header>
+
+        <div class="shop-tabs" role="tablist" aria-label="Product categories">
+          <button role="tab" aria-selected="true" class="is-active" data-cat="tiles">Tiles</button>
+          <button role="tab" aria-selected="false" data-cat="wall">Wall Lights</button>
+          <button role="tab" aria-selected="false" data-cat="pendant">Pendant Lights</button>
+        </div>
+
+        <div class="shop-bar">
+          <div class="chips" data-filters role="group" aria-label="Filter by type"></div>
+          <div class="shop-bar__right">
+            <span class="muted" data-count></span>
+            <label class="sort">
+              <span class="sr">Sort</span>
+              <select data-sort>
+                <option value="featured">Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p class="search-note" data-search-note hidden></p>
+        <div class="grid" data-grid aria-live="polite"></div>
+        <p class="empty" data-empty hidden>Nothing matches yet. <button class="link" data-reset>Show all</button></p>
+      </div>
+    </section>
+
+    <!-- Bespoke renovation banner -->
+    <section class="bespoke" id="bespoke">
+      <div class="bespoke__media">
+        <img src="https://images.unsplash.com/photo-1771372012124-f7696f374a5a?auto=format&fit=crop&w=1600&q=75" alt="A completed bathroom with freestanding tub and double vanity" loading="lazy" />
+      </div>
+      <div class="bespoke__copy">
+        <p class="kicker">Bespoke Services</p>
+        <h2>Complete bathroom renovation, by Auravix</h2>
+        <p>Our designers, tilers and electricians work as one team, from demolition and waterproofing to the final light switch.</p>
+        <ul class="facts">
+          <li><b>30</b><span>Day delivery</span></li>
+          <li><b>5</b><span>Year warranty</span></li>
+          <li><b>0%</b><span>EMI available</span></li>
+        </ul>
+        <button class="btn btn--light" data-open-consult>Book a Free Site Visit</button>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="section section--soft" id="process">
+      <div class="container">
+        <header class="title">
+          <h2>How We Work</h2>
+          <p>A calm, transparent process with one point of contact from first sketch to handover.</p>
+        </header>
+        <ol class="process">
+          <li><span>01</span><h3>Consult</h3><p>Visit a studio or book a free site visit. We measure, listen and check your plumbing.</p></li>
+          <li><span>02</span><h3>Design</h3><p>Receive a 3D design with your chosen tiles and lighting, plus a fixed, itemised quote.</p></li>
+          <li><span>03</span><h3>Build</h3><p>Our in-house crew renovates in 30 days, with waterproofing tested before tiling.</p></li>
+          <li><span>04</span><h3>Handover</h3><p>Deep-cleaned and styled, with a 5-year workmanship warranty.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Lookbook -->
+    <section class="section" id="lookbook">
+      <div class="container">
+        <header class="title">
+          <h2>The Lookbook</h2>
+          <p>Recent bathrooms designed and built by our studio.</p>
+        </header>
+        <div class="chips chips--center" role="group" aria-label="Filter lookbook">
+          <button class="chip is-active" data-lb="all">All</button>
+          <button class="chip" data-lb="minimal">Minimal</button>
+          <button class="chip" data-lb="warm">Warm</button>
+          <button class="chip" data-lb="classic">Classic</button>
+          <button class="chip" data-lb="luxe">Luxe</button>
+        </div>
+        <div class="lookbook" data-lookbook></div>
+      </div>
+    </section>
+
+    <!-- Studios -->
+    <section class="section section--soft" id="studios">
+      <div class="container">
+        <header class="title">
+          <h2>Auravix Experience Studios</h2>
+          <p>See, touch and light up our collection in person. Walk in, or book a private design session.</p>
+        </header>
+        <div class="studios" data-studios></div>
+        <p class="center"><button class="btn btn--outline" data-open-consult>Book a Studio Appointment</button></p>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <header class="title">
+          <h2>Words from Our Homes</h2>
+          <p>Rated 4.9 / 5 by homeowners across India.</p>
+        </header>
+        <div class="reviews">
+          <figure><blockquote>“The studio helped us pair a Calacatta marble wall with brass sconces. It feels like a boutique hotel, and it was finished in 27 days.”</blockquote><figcaption>Ananya K. · Bengaluru</figcaption></figure>
+          <figure><blockquote>“One team for tiles, lights and the whole build. No running between shops, and the site was spotless.”</blockquote><figcaption>Rohan M. · Pune</figcaption></figure>
+          <figure><blockquote>“The copper pendant over our tub is everyone’s favourite. Honest pricing, and no leaks after the monsoon.”</blockquote><figcaption>Farah S. · Mumbai</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured / brands -->
+    <section class="brands">
+      <div class="container">
+        <p>Featuring fixtures &amp; finishes from</p>
+        <ul><li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li></ul>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--soft" id="faq">
+      <div class="container faq">
+        <header class="title">
+          <h2>Questions, Answered</h2>
+        </header>
+        <details open><summary>Can I buy tiles and lights without a full renovation?</summary><p>Yes. Every tile, wall light and pendant can be ordered on its own, with optional installation by our team.</p></details>
+        <details><summary>How long does a bathroom renovation take?</summary><p>Most standard bathrooms are completed in 30 days, from demolition to deep-cleaned handover. Layout changes may add 5–10 days.</p></details>
+        <details><summary>Are your lights safe for bathrooms?</summary><p>All bathroom lights we sell are IP44 or higher and are installed by certified electricians to bathroom zone guidelines.</p></details>
+        <details><summary>Do you offer free samples?</summary><p>Yes. Choose up to 4 tile samples, delivered free with any consultation booking.</p></details>
+        <details><summary>Which cities do you serve?</summary><p>We renovate in Bengaluru, Mumbai, Hyderabad and Delhi NCR, and deliver tiles and lighting across India.</p></details>
+      </div>
+    </section>
+
+    <!-- SEO block with Read more -->
+    <section class="seo">
+      <div class="container">
+        <h2>Luxury Bathroom Tiles &amp; Lighting from Auravix Bath Studio</h2>
+        <div class="seo__body" data-seo>
+          <p>Auravix Bath Studio brings together designer tiles, bathroom wall lights and pendant lights in one place, with a full renovation service to install them. Choose marble, onyx, mosaic and ceramic tiles for walls and floors, then layer light with sconces beside the mirror and a statement pendant over the bath.</p>
+          <p>Our bathroom lighting is damp-rated to IP44 or above. Our tiles are selected for slip resistance and easy care. Visit an Experience Studio or book a free site visit to start designing a bathroom that feels like a retreat.</p>
+        </div>
+        <button class="link" data-seo-toggle aria-expanded="false">Read more…</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__news">
+      <div>
+        <h3>Join the Auravix Circle</h3>
+        <p>New collections, design notes and studio events, a few times a month.</p>
+      </div>
+      <form class="news" data-news novalidate>
+        <input type="email" placeholder="Your email address" aria-label="Email address" required />
+        <button class="btn btn--light" type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="container footer__grid">
+      <div>
+        <span class="wordmark wordmark--light"><span class="wordmark__mono">AV</span><span class="wordmark__name">AURAVIX BATH STUDIO</span></span>
+      </div>
+      <div><h4>Shop</h4><a href="#shop" data-jump-cat="tiles">Tiles</a><a href="#shop" data-jump-cat="wall">Wall Lights</a><a href="#shop" data-jump-cat="pendant">Pendant Lights</a></div>
+      <div><h4>Services</h4><a href="#bespoke">Bathroom Renovation</a><a href="#process">How We Work</a><a href="#lookbook">Lookbook</a></div>
+      <div><h4>Help</h4><a href="#studios">Find a Studio</a><a href="#faq">FAQs</a><button class="link link--light" data-open-consult>Book a Site Visit</button></div>
+    </div>
+    <div class="container footer__base">
+      <span>© 2026 Auravix Bath Studio</span>
+      <span>Photography via Unsplash</span>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="wa" href="#" data-wa aria-label="Chat with us on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
+  </a>
+
+  <!-- Mobile menu -->
+  <aside class="sheet sheet--left" id="menu" aria-label="Menu" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel">
+      <header><span class="wordmark__name">MENU</span><button class="icon-btn" aria-label="Close menu" data-close>✕</button></header>
+      <nav class="menu-links">
+        <a href="#shop" data-jump-cat="tiles">Tiles</a>
+        <a href="#shop" data-jump-cat="wall">Wall Lights</a>
+        <a href="#shop" data-jump-cat="pendant">Pendant Lights</a>
+        <a href="#bespoke">Bathroom Renovation</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#studios">Studios</a>
+        <a href="#faq">Help</a>
+      </nav>
+      <footer><button class="btn btn--dark btn--block" data-open-consult>Book a Free Site Visit</button></footer>
+    </div>
+  </aside>
+
+  <!-- Wishlist drawer -->
+  <aside class="sheet" id="wishlist" aria-label="Wishlist" hidden>
+    <div class="sheet__backdrop" data-close></div>
+    <div class="sheet__panel">
+      <header><span class="wordmark__name">YOUR WISHLIST</span><button class="icon-btn" aria-label="Close wishlist" data-close>✕</button></header>
+      <div class="wish-list" data-wish-list></div>
+      <p class="muted wish-empty" data-wish-empty>Tap ♡ on any piece to save it here.</p>
+      <footer>
+        <p class="muted small">We'll bring your saved pieces (and free samples) to your consultation.</p>
+        <button class="btn btn--dark btn--block" data-open-consult>Enquire About These Pieces</button>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- Quick view -->
+  <div class="modal" id="quickview" role="dialog" aria-modal="true" aria-labelledby="qv-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel qv">
+      <button class="modal__x" aria-label="Close" data-close>✕</button>
+      <div class="qv__media"><img data-qv-img alt="" /></div>
+      <div class="qv__body">
+        <p class="kicker" data-qv-type></p>
+        <h2 id="qv-title" data-qv-name></h2>
+        <p class="qv__price" data-qv-price></p>
+        <dl class="qv__specs" data-qv-specs></dl>
+        <p class="muted small" data-qv-note></p>
+        <div class="qv__actions">
+          <button class="btn btn--dark btn--block" data-qv-enquire>Enquire / Book Site Visit</button>
+          <button class="btn btn--outline btn--block" data-qv-wish>♡ Add to Wishlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Consultation (multi-step) -->
+  <div class="modal" id="consult" role="dialog" aria-modal="true" aria-labelledby="consult-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel consult">
+      <button class="modal__x" aria-label="Close" data-close>✕</button>
+      <div class="progress"><span data-progress></span></div>
+      <p class="kicker" data-step-label>Step 1 of 3</p>
+
+      <div class="pane" data-step="1">
+        <h2 id="consult-title">What can we help with?</h2>
+        <div class="options" data-group="need">
+          <button class="option" data-value="Full bathroom renovation">Full bathroom renovation</button>
+          <button class="option" data-value="Tiles only">Tiles only</button>
+          <button class="option" data-value="Lighting only">Lighting only</button>
+          <button class="option" data-value="Studio visit">Visit a studio</button>
+        </div>
+      </div>
+
+      <div class="pane" data-step="2" hidden>
+        <h2>Which look do you love?</h2>
+        <div class="options options--img" data-group="style">
+          <button class="option" data-value="Minimal"><img src="https://images.unsplash.com/photo-1742134131017-44d377a611b1?auto=format&fit=crop&w=300&q=60" alt="" />Minimal</button>
+          <button class="option" data-value="Warm"><img src="https://images.unsplash.com/photo-1765745518673-b562b7304a53?auto=format&fit=crop&w=300&q=60" alt="" />Warm</button>
+          <button class="option" data-value="Classic"><img src="https://images.unsplash.com/photo-1770987685744-630d3c2494bd?auto=format&fit=crop&w=300&q=60" alt="" />Classic</button>
+          <button class="option" data-value="Luxe"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=300&q=60" alt="" />Luxe</button>
+        </div>
+      </div>
+
+      <div class="pane" data-step="3" hidden>
+        <h2>Your details</h2>
+        <form data-consult-form novalidate>
+          <label class="field"><span>Name</span><input name="name" required autocomplete="name" /></label>
+          <label class="field"><span>Mobile number</span><div class="phone"><b>+91</b><input name="phone" type="tel" inputmode="numeric" maxlength="10" required autocomplete="tel-national" /></div></label>
+          <label class="field"><span>City</span>
+            <select name="city" required><option value="">Select city</option><option>Bengaluru</option><option>Mumbai</option><option>Hyderabad</option><option>Delhi NCR</option><option>Other</option></select>
+          </label>
+          <label class="check"><input type="checkbox" checked /> Send updates on WhatsApp</label>
+        </form>
+      </div>
+
+      <div class="pane pane--done" data-step="4" hidden>
+        <div class="tick">✓</div>
+        <h2>Thank you</h2>
+        <p class="muted" data-summary></p>
+        <button class="btn btn--dark" data-close>Continue Browsing</button>
+      </div>
+
+      <div class="consult__nav" data-nav>
+        <button class="link" data-prev>← Back</button>
+        <button class="btn btn--dark" data-next>Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" role="status" aria-live="polite" data-toast></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
