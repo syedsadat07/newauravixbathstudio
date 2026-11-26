@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Auravix Bath Studio | Luxury Tiles, Bathroom Lighting &amp; Renovation</title>
-  <meta name="description" content="Auravix Bath Studio: designer tiles, wall lights and pendant lights, with complete bathroom renovation delivered in 30 days." />
+  <meta name="description" content="Auravix Bath Studio: designer tiles and decorative lights, with complete bathroom renovation delivered in 30 days." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -38,21 +38,24 @@
         <span class="wordmark__rule"></span>
       </a>
       <div class="header__icons">
-        <button class="icon-btn hide-sm" aria-label="Search" data-focus-search>
-          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+        <!-- Water-ripple buttons (js/water-ripple.js): press for ripples, drag to stretch -->
+        <button class="nav-water-icon water-sand hide-sm" data-water data-water-shape="circle" aria-label="Search" data-focus-search>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
         </button>
-        <button class="icon-btn" aria-label="Open wishlist" data-open-wishlist>
-          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.8C1.6 7.9 3.7 5 6.8 5c2 0 3.3 1 4.2 2.4C11.9 6 13.2 5 15.2 5c3.1 0 5.2 2.9 3.8 6.2-2 4.4-7 8.8-7 8.8z"/></svg>
-          <span class="count" data-wish-count hidden>0</span>
+        <button class="nav-water-icon water-sand" data-water data-water-shape="circle" aria-label="Open wishlist" data-open-wishlist>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-9-8.8C1.6 7.9 3.7 5 6.8 5c2 0 3.3 1 4.2 2.4C11.9 6 13.2 5 15.2 5c3.1 0 5.2 2.9 3.8 6.2-2 4.4-7 8.8-7 8.8z"/></svg>
+          <span class="count" data-wish-count data-water-outside hidden>0</span>
         </button>
-        <button class="btn btn--dark btn--sm hide-sm" data-open-consult>Book Site Visit</button>
+        <button class="water-cta water-gold hide-sm" data-water data-water-shape="pill" data-open-consult>
+          Book a Slot
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+        </button>
       </div>
     </div>
     <nav class="mainnav" aria-label="Primary">
       <div class="container mainnav__inner">
         <a href="#shop" data-jump-cat="tiles">Tiles</a>
-        <a href="#shop" data-jump-cat="wall">Wall Lights</a>
-        <a href="#shop" data-jump-cat="pendant">Pendant Lights</a>
+        <a href="#shop" data-jump-cat="lights">Decorative Lights</a>
         <a href="#bespoke">Bathroom Renovation</a>
         <a href="#lookbook">Lookbook</a>
         <a href="#studios">Studios</a>
@@ -61,7 +64,7 @@
     </nav>
     <div class="container searchbar">
       <label class="search">
-        <input type="search" placeholder="Search tiles, wall lights, pendants…" aria-label="Search the collection" data-search />
+        <input type="search" placeholder="Search tiles and decorative lights…" aria-label="Search the collection" data-search />
         <button aria-label="Search" data-search-go><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button>
       </label>
     </div>
@@ -89,6 +92,25 @@
     </section>
 
 
+    <!-- Pendant lamp rail (js/lamp-rail.js): brush the track to light a pendant, drag one along, click to lift and dim -->
+    <section class="lamp-rail lamp-theme" id="lighting" data-lamp-rail aria-labelledby="lamp-rail-title">
+      <div class="lamp-rail__glow" aria-hidden="true"></div>
+      <header class="lamp-rail__head">
+        <p class="kicker">Decorative Lights · Eight pendants</p>
+        <h2 id="lamp-rail-title">A lighting studio you can switch on, right on the page.</h2>
+      </header>
+      <div class="lamp-stage" data-rail-stage role="group" aria-label="Pendant lamps"></div>
+      <div class="lamp-dots" data-rail-dots hidden></div>
+      <div class="lamp-rail__foot">
+        <div class="lamp-caption" data-rail-caption aria-live="polite"></div>
+        <div class="lamp-rail__actions">
+          <span aria-hidden="true"></span>
+          <div class="lamp-rail__cta"><a class="water-btn water-gold" data-water data-water-shape="pill" href="#shop" data-jump-cat="lights">Shop Decorative Lights</a></div>
+          <div class="lamp-rail__open" data-rail-open-slot></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Shop -->
     <section class="section" id="shop">
       <div class="container">
@@ -99,22 +121,13 @@
 
         <div class="shop-tabs" role="tablist" aria-label="Product categories">
           <button role="tab" aria-selected="true" class="is-active" data-cat="tiles">Tiles</button>
-          <button role="tab" aria-selected="false" data-cat="wall">Wall Lights</button>
-          <button role="tab" aria-selected="false" data-cat="pendant">Pendant Lights</button>
+          <button role="tab" aria-selected="false" data-cat="lights">Decorative Lights</button>
         </div>
 
         <div class="shop-bar">
           <div class="chips" data-filters role="group" aria-label="Filter by type"></div>
           <div class="shop-bar__right">
             <span class="muted" data-count></span>
-            <label class="sort">
-              <span class="sr">Sort</span>
-              <select data-sort>
-                <option value="featured">Featured</option>
-                <option value="low">Price: Low to High</option>
-                <option value="high">Price: High to Low</option>
-              </select>
-            </label>
           </div>
         </div>
 
@@ -138,7 +151,7 @@
           <li><b>5</b><span>Year warranty</span></li>
           <li><b>0%</b><span>EMI available</span></li>
         </ul>
-        <button class="btn btn--light" data-open-consult>Book a Free Site Visit</button>
+        <button class="water-btn water-sand" data-water data-water-shape="rounded" data-open-consult>Book a Slot</button>
       </div>
     </section>
 
@@ -150,7 +163,7 @@
           <p>A calm, transparent process with one point of contact from first sketch to handover.</p>
         </header>
         <ol class="process">
-          <li><span>01</span><h3>Consult</h3><p>Visit a studio or book a free site visit. We measure, listen and check your plumbing.</p></li>
+          <li><span>01</span><h3>Consult</h3><p>Visit a studio or book a free consultation slot. We measure, listen and check your plumbing.</p></li>
           <li><span>02</span><h3>Design</h3><p>Receive a 3D design with your chosen tiles and lighting, plus a fixed, itemised quote.</p></li>
           <li><span>03</span><h3>Build</h3><p>Our in-house crew renovates in 30 days, with waterproofing tested before tiling.</p></li>
           <li><span>04</span><h3>Handover</h3><p>Deep-cleaned and styled, with a 5-year workmanship warranty.</p></li>
@@ -184,7 +197,7 @@
           <p>See, touch and light up our collection in person. Walk in, or book a private design session.</p>
         </header>
         <div class="studios" data-studios></div>
-        <p class="center"><button class="btn btn--outline" data-open-consult>Book a Studio Appointment</button></p>
+        <p class="center"><button class="water-btn water-sand" data-water data-water-shape="rounded" data-open-consult>Book a Studio Slot</button></p>
       </div>
     </section>
 
@@ -204,10 +217,21 @@
     </section>
 
     <!-- Featured / brands -->
-    <section class="brands">
-      <div class="container">
-        <p>Featuring fixtures &amp; finishes from</p>
-        <ul><li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li></ul>
+    <!-- Infinite marquee: the track holds two identical groups and slides left by exactly one group, so the loop is seamless.
+         Each group lists the brands twice so it is always wider than the screen. Pauses on hover; static under reduced motion. -->
+    <section class="brands" aria-label="Brands we work with">
+      <p>Featuring fixtures &amp; finishes from</p>
+      <div class="marquee">
+        <div class="marquee__track">
+          <ul class="marquee__group">
+            <li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li>
+            <li aria-hidden="true">Jaquar</li><li aria-hidden="true">Kohler</li><li aria-hidden="true">Grohe</li><li aria-hidden="true">Kajaria</li><li aria-hidden="true">Hansgrohe</li><li aria-hidden="true">Somany</li>
+          </ul>
+          <ul class="marquee__group" aria-hidden="true">
+            <li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li>
+            <li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -231,7 +255,7 @@
         <h2>Luxury Bathroom Tiles &amp; Lighting from Auravix Bath Studio</h2>
         <div class="seo__body" data-seo>
           <p>Auravix Bath Studio brings together designer tiles, bathroom wall lights and pendant lights in one place, with a full renovation service to install them. Choose marble, onyx, mosaic and ceramic tiles for walls and floors, then layer light with sconces beside the mirror and a statement pendant over the bath.</p>
-          <p>Our bathroom lighting is damp-rated to IP44 or above. Our tiles are selected for slip resistance and easy care. Visit an Experience Studio or book a free site visit to start designing a bathroom that feels like a retreat.</p>
+          <p>Our bathroom lighting is damp-rated to IP44 or above. Our tiles are selected for slip resistance and easy care. Visit an Experience Studio or book a free consultation slot to start designing a bathroom that feels like a retreat.</p>
         </div>
         <button class="link" data-seo-toggle aria-expanded="false">Read more…</button>
       </div>
@@ -247,16 +271,16 @@
       </div>
       <form class="news" data-news novalidate>
         <input type="email" placeholder="Your email address" aria-label="Email address" required />
-        <button class="btn btn--light" type="submit">Subscribe</button>
+        <button class="water-btn water-sand" data-water data-water-shape="rounded" type="submit">Subscribe</button>
       </form>
     </div>
     <div class="container footer__grid">
       <div>
         <span class="wordmark wordmark--light"><span class="wordmark__mono">AV</span><span class="wordmark__name">AURAVIX BATH STUDIO</span></span>
       </div>
-      <div><h4>Shop</h4><a href="#shop" data-jump-cat="tiles">Tiles</a><a href="#shop" data-jump-cat="wall">Wall Lights</a><a href="#shop" data-jump-cat="pendant">Pendant Lights</a></div>
+      <div><h4>Shop</h4><a href="#shop" data-jump-cat="tiles">Tiles</a><a href="#shop" data-jump-cat="lights">Decorative Lights</a></div>
       <div><h4>Services</h4><a href="#bespoke">Bathroom Renovation</a><a href="#process">How We Work</a><a href="#lookbook">Lookbook</a></div>
-      <div><h4>Help</h4><a href="#studios">Find a Studio</a><a href="#faq">FAQs</a><button class="link link--light" data-open-consult>Book a Site Visit</button></div>
+      <div><h4>Help</h4><a href="#studios">Find a Studio</a><a href="#faq">FAQs</a><button class="link link--light" data-open-consult>Book a Slot</button></div>
     </div>
     <div class="container footer__base">
       <span>© 2026 Auravix Bath Studio</span>
@@ -265,7 +289,7 @@
   </footer>
 
   <!-- Floating WhatsApp -->
-  <a class="wa" href="#" data-wa aria-label="Chat with us on WhatsApp">
+  <a class="wa water-green" href="#" data-wa data-water data-water-shape="circle" aria-label="Chat with us on WhatsApp">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>
   </a>
 
@@ -276,14 +300,13 @@
       <header><span class="wordmark__name">MENU</span><button class="icon-btn" aria-label="Close menu" data-close>✕</button></header>
       <nav class="menu-links">
         <a href="#shop" data-jump-cat="tiles">Tiles</a>
-        <a href="#shop" data-jump-cat="wall">Wall Lights</a>
-        <a href="#shop" data-jump-cat="pendant">Pendant Lights</a>
+        <a href="#shop" data-jump-cat="lights">Decorative Lights</a>
         <a href="#bespoke">Bathroom Renovation</a>
         <a href="#lookbook">Lookbook</a>
         <a href="#studios">Studios</a>
         <a href="#faq">Help</a>
       </nav>
-      <footer><button class="btn btn--dark btn--block" data-open-consult>Book a Free Site Visit</button></footer>
+      <footer><button class="water-cta water-gold water-block" data-water data-water-shape="rounded" data-open-consult>Book a Slot</button></footer>
     </div>
   </aside>
 
@@ -296,7 +319,7 @@
       <p class="muted wish-empty" data-wish-empty>Tap ♡ on any piece to save it here.</p>
       <footer>
         <p class="muted small">We'll bring your saved pieces (and free samples) to your consultation.</p>
-        <button class="btn btn--dark btn--block" data-open-consult>Enquire About These Pieces</button>
+        <button class="water-btn water-gold water-block" data-water data-water-shape="rounded" data-open-consult>Book a Slot for These Pieces</button>
       </footer>
     </div>
   </aside>
@@ -310,68 +333,136 @@
       <div class="qv__body">
         <p class="kicker" data-qv-type></p>
         <h2 id="qv-title" data-qv-name></h2>
-        <p class="qv__price" data-qv-price></p>
         <dl class="qv__specs" data-qv-specs></dl>
         <p class="muted small" data-qv-note></p>
         <div class="qv__actions">
-          <button class="btn btn--dark btn--block" data-qv-enquire>Enquire / Book Site Visit</button>
-          <button class="btn btn--outline btn--block" data-qv-wish>♡ Add to Wishlist</button>
+          <button class="water-btn water-gold water-block" data-water data-water-shape="rounded" data-qv-enquire>Book a Slot</button>
+          <button class="water-btn water-sand water-block" data-water data-water-shape="rounded" data-qv-wish>♡ Add to Wishlist</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Consultation (multi-step) -->
-  <div class="modal" id="consult" role="dialog" aria-modal="true" aria-labelledby="consult-title" hidden>
+  <!-- Book Your Slot: opens from every [data-open-consult] button ("Book a Slot") -->
+  <div class="modal booking" id="consult" role="dialog" aria-modal="true" aria-labelledby="booking-title" hidden>
     <div class="modal__backdrop" data-close></div>
-    <div class="modal__panel consult">
-      <button class="modal__x" aria-label="Close" data-close>✕</button>
-      <div class="progress"><span data-progress></span></div>
-      <p class="kicker" data-step-label>Step 1 of 3</p>
+    <div class="booking__sheet">
+      <button class="modal__x booking__x" aria-label="Close booking" data-close>✕</button>
 
-      <div class="pane" data-step="1">
-        <h2 id="consult-title">What can we help with?</h2>
-        <div class="options" data-group="need">
-          <button class="option" data-value="Full bathroom renovation">Full bathroom renovation</button>
-          <button class="option" data-value="Tiles only">Tiles only</button>
-          <button class="option" data-value="Lighting only">Lighting only</button>
-          <button class="option" data-value="Studio visit">Visit a studio</button>
+      <header class="booking__head">
+        <p class="booking__kicker">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>
+          Weekly availability
+        </p>
+        <h2 id="booking-title">Book Your <em>Slot</em></h2>
+        <p class="booking__sub">Pick a day and time that works for you. Free 60-minute design consultation with an Auravix designer.</p>
+        <p class="booking__meta">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>At your home or our Experience Studio</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>60-minute session</span>
+        </p>
+      </header>
+
+      <!-- Step view: choose day, time, details -->
+      <div class="booking__card" data-booking-view>
+        <section class="booking__block">
+          <div class="booking__row">
+            <div>
+              <h3><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Select a day</h3>
+              <p class="booking__hint" data-week-label></p>
+            </div>
+            <div class="booking__weeknav">
+              <button type="button" data-week-prev aria-label="Previous week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+              <button type="button" data-week-next aria-label="Next week"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+            </div>
+          </div>
+          <div class="days" data-days role="radiogroup" aria-label="Select a day"></div>
+        </section>
+
+        <section class="booking__block">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>Select a time <span class="booking__hint" data-day-label></span></h3>
+          <div class="times" data-times role="radiogroup" aria-label="Select a time"></div>
+        </section>
+
+        <section class="booking__block">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>Your details</h3>
+          <form class="booking__form" data-booking-form novalidate>
+            <!-- Spam trap: hidden from people, but bots fill it in. The Google Sheet script ignores bookings that have it. -->
+            <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+            <div class="bfield-grid">
+              <label class="bfield">
+                <span>Full name <i aria-hidden="true">*</i></span>
+                <span class="bfield__box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5"/></svg>
+                  <input name="name" autocomplete="name" placeholder="Your full name" required />
+                </span>
+                <em class="bfield__err">Please enter your full name</em>
+              </label>
+              <label class="bfield">
+                <span>Phone <i aria-hidden="true">*</i></span>
+                <span class="bfield__box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg>
+                  <b>+91</b>
+                  <input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" required />
+                </span>
+                <em class="bfield__err">Enter a valid 10-digit mobile number</em>
+              </label>
+            </div>
+            <label class="bfield">
+              <span>Email <i aria-hidden="true">*</i></span>
+              <span class="bfield__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+                <input name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+              </span>
+              <em class="bfield__err">Enter a valid email address</em>
+            </label>
+            <label class="bfield">
+              <span>Address <i aria-hidden="true">*</i></span>
+              <span class="bfield__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                <input name="address" autocomplete="street-address" placeholder="Flat, building, area, city, PIN" required />
+              </span>
+              <em class="bfield__err">Please enter the address for the visit</em>
+            </label>
+            <p class="booking__hint booking__hint--icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Our designer will visit this address for the consultation.</p>
+          </form>
+        </section>
+
+        <div class="booking__summary">
+          <div class="booking__summary-head">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.6 9l5.4 1.6-5.4 1.6L12 17.7l-1.6-5.5L5 10.6 10.4 9z"/><path d="M18.5 3.5v3M17 5h3M5.5 16.5v3M4 18h3"/></svg>
+            <div>
+              <b>Booking summary</b>
+              <p data-summary-line>Choose a day and a time</p>
+            </div>
+          </div>
+          <button class="water-btn water-gold water-block" type="button" data-water data-water-shape="rounded" data-confirm disabled>
+            Confirm Booking
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h9.5M8.5 4l4 4-4 4"/></svg>
+          </button>
+          <p class="booking__fine">✓ Free &amp; no obligation. Our team will call you to confirm the slot.</p>
         </div>
       </div>
 
-      <div class="pane" data-step="2" hidden>
-        <h2>Which look do you love?</h2>
-        <div class="options options--img" data-group="style">
-          <button class="option" data-value="Minimal"><img src="https://images.unsplash.com/photo-1742134131017-44d377a611b1?auto=format&fit=crop&w=300&q=60" alt="" />Minimal</button>
-          <button class="option" data-value="Warm"><img src="https://images.unsplash.com/photo-1765745518673-b562b7304a53?auto=format&fit=crop&w=300&q=60" alt="" />Warm</button>
-          <button class="option" data-value="Classic"><img src="https://images.unsplash.com/photo-1770987685744-630d3c2494bd?auto=format&fit=crop&w=300&q=60" alt="" />Classic</button>
-          <button class="option" data-value="Luxe"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=300&q=60" alt="" />Luxe</button>
+      <!-- Confirmation view -->
+      <div class="booking__card booking__done" data-booking-done hidden>
+        <div class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+        <h3 tabindex="-1" data-done-title>Your slot is booked</h3>
+        <p class="booking__sub" data-done-sub></p>
+        <dl class="done__list" data-done-list></dl>
+        <div class="done__actions">
+          <button class="water-btn water-sand" type="button" data-water data-water-shape="rounded" data-add-cal>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M12 13v5M9.5 15.5h5"/></svg>
+            Add to Calendar
+          </button>
+          <button class="water-btn water-gold" type="button" data-water data-water-shape="rounded" data-close>Done</button>
         </div>
+        <p class="booking__fine">Need to change it? Message us on WhatsApp or call the studio any time.</p>
       </div>
 
-      <div class="pane" data-step="3" hidden>
-        <h2>Your details</h2>
-        <form data-consult-form novalidate>
-          <label class="field"><span>Name</span><input name="name" required autocomplete="name" /></label>
-          <label class="field"><span>Mobile number</span><div class="phone"><b>+91</b><input name="phone" type="tel" inputmode="numeric" maxlength="10" required autocomplete="tel-national" /></div></label>
-          <label class="field"><span>City</span>
-            <select name="city" required><option value="">Select city</option><option>Bengaluru</option><option>Mumbai</option><option>Hyderabad</option><option>Delhi NCR</option><option>Other</option></select>
-          </label>
-          <label class="check"><input type="checkbox" checked /> Send updates on WhatsApp</label>
-        </form>
-      </div>
-
-      <div class="pane pane--done" data-step="4" hidden>
-        <div class="tick">✓</div>
-        <h2>Thank you</h2>
-        <p class="muted" data-summary></p>
-        <button class="btn btn--dark" data-close>Continue Browsing</button>
-      </div>
-
-      <div class="consult__nav" data-nav>
-        <button class="link" data-prev>← Back</button>
-        <button class="btn btn--dark" data-next>Continue</button>
-      </div>
+      <p class="booking__note">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg>
+        Pricing is shared after your consultation and depends on site conditions and the pieces you choose.
+      </p>
     </div>
   </div>
 
@@ -379,5 +470,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/lamp-rail.js"></script>
+  <script src="js/water-ripple.js"></script>
 </body>
 </html>

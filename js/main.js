@@ -5,21 +5,23 @@
   const CONFIG = {
     // Your WhatsApp business number (country code + digits), e.g. '919876543210'.
     whatsapp: '',
+    // Google Sheets bookings: paste your Apps Script "Web app" URL here (it ends in /exec).
+    // See GOOGLE-SHEETS-SETUP.md. While empty, bookings are only shown to the visitor, not saved.
+    bookingsEndpoint: 'https://script.google.com/macros/s/AKfycbxLrfXs1EgaMZShKGAjRPnSIdT9T1oysE8qaEOBnESDr_lYuDo3RLJpSZ3VZM-uKY39Lg/exec',
   };
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-  const inr = (n) => '₹' + Math.round(n).toLocaleString('en-IN');
   const img = AVX.img;
   const byId = (id) => AVX.products.find((p) => p.id === id);
-  // Tiles are sold on enquiry, so only lights carry a price.
-  const priceLabel = (p) => (p.price ? inr(p.price) : '');
-  const hasPrice = (p) => typeof p.price === 'number';
+  // Nothing on the site shows a price: tiles and lights are quoted at the consultation.
   const catName = { tiles: 'Tile', wall: 'Wall Light', pendant: 'Pendant Light' };
   const store = {
     get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* storage unavailable */ } },
   };
+  // Water buttons keep their text in an inner label; replacing textContent on the button would wipe the water layers
+  const setLabel = (el, text) => { const l = el.querySelector(':scope > .ui-water-btn__label'); (l || el).textContent = text; };
   const heartSVG = '<svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-9-8.8C1.6 7.9 3.7 5 6.8 5c2 0 3.3 1 4.2 2.4C11.9 6 13.2 5 15.2 5c3.1 0 5.2 2.9 3.8 6.2-2 4.4-7 8.8-7 8.8z"/></svg>';
 
   /* ---------- Toast ---------- */
@@ -62,8 +64,8 @@
         <p class="kicker">${s.kicker}</p>
         <h1>${s.title}</h1>
         ${s.consult
-          ? `<button class="btn btn--ghost" data-open-consult>${s.cta}</button>`
-          : `<a class="btn btn--ghost" href="${s.href}" data-jump-cat="${s.cat}">${s.cta}</a>`}
+          ? `<button class="water-btn water-ink" data-water data-water-shape="rounded" data-open-consult>${s.cta}</button>`
+          : `<a class="water-btn water-ink" data-water data-water-shape="rounded" href="${s.href}" data-jump-cat="${s.cat}">${s.cta}</a>`}
       </div>
     </div>`).join('');
   dotsEl.innerHTML = AVX.hero.map((_, i) => `<button role="tab" aria-label="Slide ${i + 1}"></button>`).join('');
@@ -105,7 +107,7 @@
     $('[data-wish-list]').innerHTML = items.map((p) => `
       <div class="wish">
         <img src="${img(p.img, 200)}" alt="" />
-        <div><b>${p.name}</b><small>${catName[p.cat]} · ${hasPrice(p) ? priceLabel(p) : p.size}</small></div>
+        <div><b>${p.name}</b><small>${catName[p.cat]} · ${p.size}</small></div>
         <button aria-label="Remove ${p.name}" data-unwish="${p.id}">✕</button>
       </div>`).join('');
     $$('[data-wish]').forEach((b) => b.setAttribute('aria-pressed', wish.has(b.dataset.wish)));
@@ -123,7 +125,7 @@
   });
 
   /* ---------- Shop ---------- */
-  const shop = { cat: 'tiles', type: null, sort: 'featured', q: '' };
+  const shop = { cat: 'tiles', type: null, q: '' };
   const grid = $('[data-grid]');
   function renderFilters() {
     $('[data-filters]').innerHTML = shop.q ? '' : ['All', ...AVX.FILTERS[shop.cat]].map((t) =>
@@ -135,18 +137,17 @@
       const q = shop.q.toLowerCase();
       items = AVX.products.filter((p) => [p.name, p.type, p.finish, catName[p.cat]].join(' ').toLowerCase().includes(q));
     } else {
-      items = AVX.products.filter((p) => p.cat === shop.cat && (!shop.type || p.type === shop.type));
+      // "lights" (Decorative Lights) groups wall + pendant lights; its chips filter by that sub-category
+      const inCat = (p) => (shop.cat === 'lights' ? p.cat === 'wall' || p.cat === 'pendant' : p.cat === shop.cat);
+      const lightGroup = { 'Wall Lights': 'wall', 'Pendant Lights': 'pendant' };
+      const typeOk = (p) => !shop.type || (shop.cat === 'lights' ? p.cat === lightGroup[shop.type] : p.type === shop.type);
+      items = AVX.products.filter((p) => inCat(p) && typeOk(p));
     }
-    const val = (p, dir) => (hasPrice(p) ? p.price : dir * Infinity);
-    if (shop.sort === 'low') items = [...items].sort((a, b) => val(a, 1) - val(b, 1));
-    if (shop.sort === 'high') items = [...items].sort((a, b) => val(b, -1) - val(a, -1));
     return items;
   }
   function renderGrid() {
     const items = list();
     $('[data-count]').textContent = `${items.length} product${items.length === 1 ? '' : 's'}`;
-    // No price sorting for the tile catalogue (tiles have no public prices).
-    $('.sort').hidden = shop.cat === 'tiles' && !shop.q;
     $('[data-empty]').hidden = items.length > 0;
     const note = $('[data-search-note]');
     note.hidden = !shop.q;
@@ -162,14 +163,13 @@
         <div class="card__body">
           <p class="card__type">${p.type} · ${p.finish}</p>
           <h3>${p.name}</h3>
-          ${hasPrice(p) ? `<p class="card__price">${priceLabel(p)}</p>` : `<p class="card__meta">${p.size}</p>`}
+          <p class="card__meta">${p.size}</p>
         </div>
       </article>`).join('');
   }
   function setCat(c) {
-    shop.cat = c; shop.type = null; shop.q = ''; shop.sort = 'featured';
+    shop.cat = c; shop.type = null; shop.q = '';
     $('[data-search]').value = '';
-    $('[data-sort]').value = 'featured';
     $$('[data-cat]').forEach((t) => { const on = t.dataset.cat === c; t.classList.toggle('is-active', on); t.setAttribute('aria-selected', on); });
     renderFilters(); renderGrid();
   }
@@ -180,7 +180,6 @@
     shop.type = b.dataset.type || null;
     renderFilters(); renderGrid();
   });
-  $('[data-sort]').addEventListener('change', (e) => { shop.sort = e.target.value; renderGrid(); });
   grid.addEventListener('click', (e) => {
     const w = e.target.closest('[data-wish]');
     if (w) { e.stopPropagation(); return toggleWish(w.dataset.wish); }
@@ -263,8 +262,6 @@
     $('[data-qv-img]').alt = p.name;
     $('[data-qv-type]').textContent = `${catName[p.cat]} · ${p.type}`;
     $('[data-qv-name]').textContent = p.name;
-    $('[data-qv-price]').innerHTML = priceLabel(p);
-    $('[data-qv-price]').hidden = !hasPrice(p);
     const specs = p.cat === 'tiles'
       ? [['Finish', p.finish], ['Size', p.size], ['Use', 'Walls & floors'], ['Free sample', 'Yes, up to 4']]
       : [['Finish', p.finish], ['Rating / size', p.size], ['Bulb', 'LED, warm white 2700K'], ['Installation', 'Available with any order']];
@@ -272,68 +269,276 @@
     $('[data-qv-note]').textContent = p.cat === 'tiles'
       ? 'Pricing is shared on enquiry, based on your quantity and finish. Free samples available.'
       : 'Damp-rated for bathrooms. Installed by certified electricians to bathroom zone guidelines.';
-    $('[data-qv-wish]').textContent = wish.has(id) ? '♥ In Your Wishlist' : '♡ Add to Wishlist';
+    setLabel($('[data-qv-wish]'), wish.has(id) ? '♥ In Your Wishlist' : '♡ Add to Wishlist');
     open(qv);
   }
   $('[data-qv-wish]').addEventListener('click', (e) => {
     toggleWish(qvId);
-    e.currentTarget.textContent = wish.has(qvId) ? '♥ In Your Wishlist' : '♡ Add to Wishlist';
+    setLabel(e.currentTarget, wish.has(qvId) ? '♥ In Your Wishlist' : '♡ Add to Wishlist');
   });
   $('[data-qv-enquire]').addEventListener('click', () => {
     wish.add(qvId); renderWish();
     openConsult();
   });
 
-  /* ---------- Consultation flow ---------- */
-  const consult = $('#consult');
-  const flow = { step: 1, need: null, style: null };
-  function show(n) {
-    flow.step = n;
-    $$('.pane', consult).forEach((p) => { p.hidden = +p.dataset.step !== n; });
-    $('[data-progress]').style.width = `${Math.min(n, 3) / 3 * 100}%`;
-    $('[data-step-label]').textContent = n <= 3 ? `Step ${n} of 3` : 'Confirmed';
-    $('[data-nav]').hidden = n === 4;
-    $('[data-prev]').style.visibility = n === 1 ? 'hidden' : 'visible';
-    $('[data-next]').textContent = n === 3 ? 'Book My Visit' : 'Continue';
-  }
-  function openConsult() { show(1); open(consult); }
-  document.addEventListener('click', (e) => { if (e.target.closest('[data-open-consult]')) { e.preventDefault(); openConsult(); } });
-  $$('.options', consult).forEach((g) => g.addEventListener('click', (e) => {
-    const o = e.target.closest('.option');
-    if (!o) return;
-    $$('.option', g).forEach((x) => x.classList.toggle('is-active', x === o));
-    flow[g.dataset.group] = o.dataset.value;
-  }));
+  /* ---------- Book Your Slot ---------- */
+  const booking = $('#consult');
+  // Consultation slots offered every day (local time). Edit to match the studio's real calendar.
+  const SLOTS = [
+    { h: 11, m: 0, label: '11:00 AM', end: '12:00 PM', part: 'Morning' },
+    { h: 14, m: 0, label: '2:00 PM', end: '3:00 PM', part: 'Afternoon' },
+    { h: 16, m: 0, label: '4:00 PM', end: '5:00 PM', part: 'Evening' },
+  ];
+  const LEAD_HOURS = 2;   // a slot must start at least this long from now
+  const WEEKS_AHEAD = 4;  // how far ahead visitors can book
+  const bk = { week: 0, day: null, slot: null, done: false };
 
-  function validate(form) {
-    let ok = true;
-    $$('[required]', form).forEach((inp) => {
-      let valid = inp.value.trim() !== '';
-      if (inp.type === 'tel') valid = /^[6-9]\d{9}$/.test(inp.value);
-      inp.closest('.field')?.classList.toggle('is-invalid', !valid);
-      if (!valid && ok) { inp.focus(); ok = false; }
-    });
-    if (!ok) toast('Please check the highlighted fields');
+  const startOfDay = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const addDays = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const mondayOf = (d) => addDays(startOfDay(d), -((d.getDay() + 6) % 7));
+  const slotStart = (day, s) => new Date(day.getFullYear(), day.getMonth(), day.getDate(), s.h, s.m);
+  const slotOpen = (day, s) => slotStart(day, s).getTime() - Date.now() >= LEAD_HOURS * 36e5;
+  const dayOpen = (day) => day >= startOfDay(new Date()) && SLOTS.some((s) => slotOpen(day, s));
+  const fmt = (d, o) => d.toLocaleDateString('en-IN', o);
+  const longDate = (d) => fmt(d, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  const sameDay = (a, b) => !!a && !!b && a.getTime() === b.getTime();
+  const weekStart = () => addDays(mondayOf(new Date()), bk.week * 7);
+
+  function renderDays() {
+    const mon = weekStart();
+    const sun = addDays(mon, 6);
+    const today = startOfDay(new Date());
+    const when = bk.week === 0 ? 'This week' : bk.week === 1 ? 'Next week' : `In ${bk.week} weeks`;
+    $('[data-week-label]').textContent = `${fmt(mon, { day: 'numeric', month: 'short' })} – ${fmt(sun, { day: 'numeric', month: 'short' })} (${when})`;
+    $('[data-week-prev]').disabled = bk.week === 0;
+    $('[data-week-next]').disabled = bk.week >= WEEKS_AHEAD - 1;
+    $('[data-days]').innerHTML = Array.from({ length: 7 }, (_, i) => {
+      const d = addDays(mon, i);
+      const open = dayOpen(d);
+      const sel = sameDay(d, bk.day);
+      const isToday = sameDay(d, today);
+      return `<button type="button" class="day${sel ? ' is-selected' : ''}${isToday ? ' is-today' : ''}" role="radio" aria-checked="${sel}"
+        data-day="${d.getTime()}" ${open ? '' : 'disabled'} aria-label="${longDate(d)}${isToday ? ', today' : ''}${open ? '' : ', unavailable'}">
+        <span class="day__wd">${fmt(d, { weekday: 'short' })}</span><b>${d.getDate()}</b><span class="day__mo">${fmt(d, { month: 'short' })}</span>
+      </button>`;
+    }).join('');
+  }
+
+  function renderTimes() {
+    $('[data-day-label]').textContent = bk.day ? `· ${longDate(bk.day)}` : '';
+    $('[data-times]').innerHTML = SLOTS.map((s, i) => {
+      const open = !!bk.day && slotOpen(bk.day, s);
+      const sel = bk.slot === i;
+      return `<button type="button" class="time${sel ? ' is-selected' : ''}" role="radio" aria-checked="${sel}" data-slot="${i}" ${open ? '' : 'disabled'}>
+        <b>${s.label}</b><span>${!bk.day ? 'Pick a day' : open ? s.part : 'Unavailable'}</span>
+      </button>`;
+    }).join('');
+  }
+
+  // Field rules. Errors show after a field is left (blur) or when confirming.
+  const RULES = {
+    name: (v) => v.trim().length >= 2,
+    phone: (v) => /^[6-9]\d{9}$/.test(v),
+    email: (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+    address: (v) => v.trim().length >= 8,
+  };
+  const bform = $('[data-booking-form]');
+  const bfields = () => Object.keys(RULES).map((n) => bform.elements[n]);
+  function checkField(inp, show) {
+    const ok = RULES[inp.name](inp.value);
+    if (show || ok) {
+      inp.closest('.bfield').classList.toggle('is-invalid', !ok);
+      inp.setAttribute('aria-invalid', String(!ok));
+    }
     return ok;
   }
-  $$('input[type=tel]').forEach((i) => i.addEventListener('input', () => { i.value = i.value.replace(/\D/g, '').slice(0, 10); }));
-  $$('.field input, .field select').forEach((i) => i.addEventListener('input', () => i.closest('.field')?.classList.remove('is-invalid')));
-
-  $('[data-next]').addEventListener('click', () => {
-    if (flow.step === 1 && !flow.need) return toast('Please choose an option');
-    if (flow.step === 2 && !flow.style) return toast('Pick a look you love');
-    if (flow.step === 3) {
-      const f = $('[data-consult-form]');
-      if (!validate(f)) return;
-      // TODO: send { ...flow, name, phone, city, wishlist } to your CRM / email / Google Sheet.
-      const first = f.name.value.trim().split(' ')[0];
-      const saved = wish.size ? ` We'll bring your ${wish.size} wishlist piece${wish.size > 1 ? 's' : ''} along.` : '';
-      $('[data-summary]').textContent = `Thank you, ${first}. A studio designer will call you within 2 working hours about your ${flow.need.toLowerCase()} (${flow.style.toLowerCase()} style) in ${f.city.value}.${saved}`;
-      return show(4);
-    }
-    show(flow.step + 1);
+  bfields().forEach((inp, i) => {
+    const err = inp.closest('.bfield').querySelector('.bfield__err');
+    err.id = `bfield-err-${i}`;
+    inp.setAttribute('aria-describedby', err.id);
+    inp.addEventListener('input', () => {
+      if (inp.name === 'phone') inp.value = inp.value.replace(/\D/g, '').slice(0, 10);
+      if (inp.closest('.bfield').classList.contains('is-invalid')) checkField(inp, false);
+      renderSummary();
+    });
+    inp.addEventListener('blur', () => { if (inp.value) checkField(inp, true); });
   });
-  $('[data-prev]').addEventListener('click', () => show(Math.max(1, flow.step - 1)));
+
+  function renderSummary() {
+    const s = SLOTS[bk.slot];
+    let line = 'Choose a day and a time';
+    if (bk.day && s) {
+      const pieces = wish.size ? ` · ${wish.size} saved piece${wish.size > 1 ? 's' : ''}` : '';
+      line = `${longDate(bk.day)} · ${s.label} · 60-min consultation${pieces}`;
+    } else if (bk.day) line = `${longDate(bk.day)} · now choose a time`;
+    $('[data-summary-line]').textContent = line;
+    const filled = bfields().every((inp) => inp.value.trim() !== '');
+    $('[data-confirm]').disabled = !(bk.day && s && filled);
+  }
+
+  function renderBooking() { renderDays(); renderTimes(); renderSummary(); }
+
+  function openConsult() {
+    if (bk.done) { bform.reset(); bfields().forEach((i) => { i.closest('.bfield').classList.remove('is-invalid'); i.removeAttribute('aria-invalid'); }); }
+    bk.done = false;
+    $('[data-booking-view]').hidden = false;
+    $('[data-booking-done]').hidden = true;
+    // Preselect the first day that still has a slot; keep the visitor's choice if it is still valid
+    if (!bk.day || !dayOpen(bk.day)) {
+      bk.day = null;
+      bk.slot = null;
+      for (let i = 0; i < WEEKS_AHEAD * 7; i++) {
+        const d = addDays(startOfDay(new Date()), i);
+        if (dayOpen(d)) { bk.day = d; break; }
+      }
+    }
+    if (bk.day) bk.week = Math.round((mondayOf(bk.day) - mondayOf(new Date())) / (7 * 864e5));
+    if (bk.slot !== null && !(bk.day && slotOpen(bk.day, SLOTS[bk.slot]))) bk.slot = null;
+    renderBooking();
+    open(booking);
+    $('.booking__sheet', booking).scrollTop = 0;
+  }
+  document.addEventListener('click', (e) => { if (e.target.closest('[data-open-consult]')) { e.preventDefault(); openConsult(); } });
+
+  $('[data-days]').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-day]');
+    if (!b || b.disabled) return;
+    bk.day = new Date(Number(b.dataset.day));
+    if (bk.slot !== null && !slotOpen(bk.day, SLOTS[bk.slot])) bk.slot = null;
+    renderBooking();
+    $(`[data-day="${b.dataset.day}"]`)?.focus();
+  });
+  $('[data-times]').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-slot]');
+    if (!b || b.disabled) return;
+    bk.slot = Number(b.dataset.slot);
+    renderTimes();
+    renderSummary();
+    $(`[data-slot="${b.dataset.slot}"]`)?.focus();
+  });
+  $('[data-week-prev]').addEventListener('click', () => { bk.week = Math.max(0, bk.week - 1); renderDays(); });
+  $('[data-week-next]').addEventListener('click', () => { bk.week = Math.min(WEEKS_AHEAD - 1, bk.week + 1); renderDays(); });
+
+  /* Send a booking to the Google Sheet (Apps Script web app, see GOOGLE-SHEETS-SETUP.md).
+     The body goes as text/plain so the browser makes a "simple" request (no CORS preflight),
+     which Apps Script web apps accept. Returns true once the sheet confirms the row was saved. */
+  async function sendBooking(b) {
+    if (!CONFIG.bookingsEndpoint) {
+      console.warn('Bookings are not saved anywhere yet: set CONFIG.bookingsEndpoint in js/main.js (see GOOGLE-SHEETS-SETUP.md).');
+      return true;
+    }
+    const payload = {
+      ref: b.ref,
+      date: longDate(b.start),
+      time: `${b.slot.label} – ${b.slot.end}`,
+      start: b.start.toISOString(),
+      name: b.name,
+      phone: `+91 ${b.phone.slice(0, 5)} ${b.phone.slice(5)}`,
+      email: b.email,
+      address: b.address,
+      pieces: b.pieces,
+      page: location.href.split('#')[0],
+      website: bform.elements.website.value, // spam trap (always empty for real visitors)
+    };
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const res = await fetch(CONFIG.bookingsEndpoint, { method: 'POST', body: JSON.stringify(payload), signal: ctrl.signal });
+      const out = await res.json().catch(() => ({}));
+      return res.ok && out.ok === true;
+    } catch {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  let lastBooking = null;
+  let sending = false;
+  $('[data-confirm]').addEventListener('click', async () => {
+    const s = SLOTS[bk.slot];
+    if (!bk.day || !s || sending) return;
+    if (!slotOpen(bk.day, s)) { toast('That slot has just passed, please pick another'); bk.slot = null; renderBooking(); return; }
+    const bad = bfields().filter((inp) => !checkField(inp, true));
+    if (bad.length) { bad[0].focus(); toast('Please check the highlighted details'); return; }
+    const f = bform.elements;
+    const start = slotStart(bk.day, s);
+    lastBooking = {
+      ref: 'AVX-' + Math.random().toString(36).slice(2, 8).toUpperCase(),
+      start,
+      end: new Date(start.getTime() + 60 * 6e4),
+      slot: s,
+      name: f.name.value.trim(),
+      phone: f.phone.value,
+      email: f.email.value.trim(),
+      address: f.address.value.trim(),
+      pieces: [...wish].map(byId).filter(Boolean).map((p) => p.name),
+    };
+    // Save to Google Sheets before showing the confirmation; keep the form if it fails so nothing is lost
+    const btn = $('[data-confirm]');
+    const label = btn.querySelector(':scope > .ui-water-btn__label') || btn;
+    const idle = label.innerHTML;
+    sending = true;
+    btn.disabled = true;
+    btn.setAttribute('aria-busy', 'true');
+    setLabel(btn, 'Booking your slot…');
+    const saved = await sendBooking(lastBooking);
+    sending = false;
+    btn.removeAttribute('aria-busy');
+    label.innerHTML = idle;
+    renderSummary();
+    if (!saved) {
+      toast("Couldn't reach our booking system. Please try again, or message us on WhatsApp.");
+      return;
+    }
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const rows = [
+      ['Reference', lastBooking.ref],
+      ['Date', longDate(bk.day)],
+      ['Time', `${s.label} – ${s.end}`],
+      ['Visit address', lastBooking.address],
+      ['Phone', `+91 ${lastBooking.phone.slice(0, 5)} ${lastBooking.phone.slice(5)}`],
+      ['Email', lastBooking.email],
+    ];
+    if (lastBooking.pieces.length) rows.push(['Saved pieces', lastBooking.pieces.join(', ')]);
+    $('[data-done-list]').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
+    $('[data-done-sub]').textContent = `Thank you, ${lastBooking.name.split(' ')[0]}. Your free design consultation is reserved. Keep your reference handy.`;
+    bk.done = true;
+    bk.day = null;
+    bk.slot = null;
+    $('[data-booking-view]').hidden = true;
+    $('[data-booking-done]').hidden = false;
+    $('.booking__sheet', booking).scrollTop = 0;
+    $('[data-done-title]').focus({ preventScroll: true });
+  });
+
+  // Add to calendar: a standard .ics file that Google, Apple and Outlook calendars all open
+  $('[data-add-cal]').addEventListener('click', () => {
+    if (!lastBooking) return;
+    const b = lastBooking;
+    const utc = (d) => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+    const text = (t) => String(t).replace(/\\/g, '\\\\').replace(/([,;])/g, '\\$1').replace(/\n/g, '\\n');
+    const ics = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Auravix Bath Studio//Booking//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${b.ref}@auravixbathstudio`,
+      `DTSTAMP:${utc(new Date())}`,
+      `DTSTART:${utc(b.start)}`,
+      `DTEND:${utc(b.end)}`,
+      'SUMMARY:Auravix Bath Studio – design consultation',
+      `LOCATION:${text(b.address)}`,
+      `DESCRIPTION:${text(`Booking ${b.ref}. Free 60-minute bathroom design consultation.`)}`,
+      'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n');
+    const url = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `auravix-booking-${b.ref}.ics`;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  });
 
   /* ---------- SEO read more, newsletter, WhatsApp ---------- */
   $('[data-seo-toggle]').addEventListener('click', (e) => {
