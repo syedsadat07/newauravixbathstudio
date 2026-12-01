@@ -34,15 +34,6 @@
     toastT = setTimeout(() => t.classList.remove('is-on'), 2400);
   }
 
-  /* ---------- Announcement rotator ---------- */
-  const ann = $$('[data-announce] span');
-  let annI = 0;
-  ann[0].classList.add('is-on');
-  setInterval(() => {
-    ann[annI].classList.remove('is-on');
-    annI = (annI + 1) % ann.length;
-    ann[annI].classList.add('is-on');
-  }, 4000);
 
   /* ---------- Header ---------- */
   const header = $('#header');
@@ -210,7 +201,7 @@
   $('[data-lookbook]').innerHTML = AVX.lookbook.map((l) => `
     <figure class="lb ${l.tall ? 'lb--tall' : ''}" data-style="${l.style}">
       <img src="${img(l.id, 800)}" alt="${l.title}, a bathroom by Auravix Bath Studio" loading="lazy" />
-      <figcaption><b>${l.title}</b><span>${l.where}</span></figcaption>
+      <figcaption><b>${l.title}</b></figcaption>
     </figure>`).join('');
   $$('[data-lb]').forEach((b) => b.addEventListener('click', () => {
     $$('[data-lb]').forEach((x) => x.classList.toggle('is-active', x === b));
@@ -540,6 +531,171 @@
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
 
+  /* ---------- Journal (blog) cards + article reader ---------- */
+  const postsEl = $('[data-posts]');
+  if (postsEl && AVX.posts) {
+    postsEl.innerHTML = AVX.posts.map((p) => `
+      <article class="post reveal">
+        <button class="post__media" data-post="${p.id}" aria-label="Read: ${p.title}">
+          <img src="${img(p.img, 700)}" alt="" loading="lazy" />
+          <span class="post__tag">${p.category}</span>
+        </button>
+        <div class="post__body">
+          <p class="post__meta">${p.date} · ${p.read}</p>
+          <h3><button class="post__title" data-post="${p.id}">${p.title}</button></h3>
+          <p>${p.excerpt}</p>
+          <button class="link" data-post="${p.id}">Read article →</button>
+        </div>
+      </article>`).join('');
+    $$('.post.reveal', postsEl).forEach((el) => io.observe(el));
+    const reader = $('#article');
+    postsEl.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-post]');
+      if (!b) return;
+      const p = AVX.posts.find((x) => x.id === b.dataset.post);
+      if (!p) return;
+      $('[data-article-img]', reader).src = img(p.img, 1200);
+      $('[data-article-meta]', reader).textContent = `${p.category} · ${p.read}`;
+      $('[data-article-title]', reader).textContent = p.title;
+      $('[data-article-content]', reader).innerHTML = p.body;
+      open(reader);
+      $('.article', reader).scrollTop = 0;
+    });
+  }
+
+  /* ---------- Contact form → "Messages" tab of the Google Sheet ---------- */
+  const cform = $('[data-contact-form]');
+  if (cform) {
+    const CRULES = {
+      name: (v) => v.trim().length >= 2,
+      phone: (v) => /^[6-9]\d{9}$/.test(v),
+      email: (v) => v.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),
+      message: (v) => v.trim().length >= 10,
+    };
+    const cfields = Object.keys(CRULES).map((n) => cform.elements[n]);
+    const ccheck = (inp, show) => {
+      const ok = CRULES[inp.name](inp.value);
+      if (show || ok) {
+        inp.closest('.bfield').classList.toggle('is-invalid', !ok);
+        inp.setAttribute('aria-invalid', String(!ok));
+      }
+      return ok;
+    };
+    cfields.forEach((inp) => {
+      inp.addEventListener('input', () => {
+        if (inp.name === 'phone') inp.value = inp.value.replace(/\D/g, '').slice(0, 10);
+        if (inp.closest('.bfield').classList.contains('is-invalid')) ccheck(inp, false);
+      });
+      inp.addEventListener('blur', () => { if (inp.value) ccheck(inp, true); });
+    });
+    let csending = false;
+    cform.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (csending) return;
+      const bad = cfields.filter((inp) => !ccheck(inp, true));
+      if (bad.length) { bad[0].focus(); toast('Please check the highlighted details'); return; }
+      const f = cform.elements;
+      const payload = {
+        type: 'contact',
+        name: f.name.value.trim(),
+        phone: `+91 ${f.phone.value.slice(0, 5)} ${f.phone.value.slice(5)}`,
+        email: f.email.value.trim(),
+        topic: f.topic.value,
+        message: f.message.value.trim(),
+        page: location.href.split('#')[0],
+        website: f.website.value, // spam trap
+      };
+      const btn = $('[data-contact-send]', cform);
+      const label = btn.querySelector(':scope > .ui-water-btn__label') || btn;
+      const idle = label.innerHTML;
+      csending = true;
+      btn.disabled = true;
+      setLabel(btn, 'Sending…');
+      let ok = false;
+      if (!CONFIG.bookingsEndpoint) {
+        console.warn('Messages are not saved anywhere yet: set CONFIG.bookingsEndpoint in js/main.js.');
+        ok = true;
+      } else {
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        try {
+          const res = await fetch(CONFIG.bookingsEndpoint, { method: 'POST', body: JSON.stringify(payload), signal: ctrl.signal });
+          const out = await res.json().catch(() => ({}));
+          ok = res.ok && out.ok === true;
+        } catch {
+          ok = false;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+      csending = false;
+      btn.disabled = false;
+      label.innerHTML = idle;
+      if (!ok) { toast("Couldn't send your message. Please try again, or message us on WhatsApp."); return; }
+      $('[data-contact-done-text]', cform).textContent = `Thank you, ${payload.name.split(' ')[0]}. A designer will get back to you within one working day.`;
+      $('[data-contact-done]', cform).hidden = false;
+      $('[data-contact-done-title]', cform).focus({ preventScroll: true });
+    });
+    $('[data-contact-again]', cform).addEventListener('click', () => {
+      cform.reset();
+      cfields.forEach((i) => { i.closest('.bfield').classList.remove('is-invalid'); i.removeAttribute('aria-invalid'); });
+      $('[data-contact-done]', cform).hidden = true;
+      cform.elements.name.focus();
+    });
+  }
+
+  /* ---------- Brand logo marquee (vanilla port of LogoMarquee / InfiniteSlider) ----------
+     Two identical groups side by side; the track slides left-to-right by exactly one group and wraps,
+     so the loop is seamless. Hover eases the speed up (80s → 25s per loop), like durationOnHover. */
+  (function logoMarquee() {
+    const root = $('[data-logo-marquee]');
+    const track = $('[data-logo-track]');
+    const brands = AVX.brands || [];
+    if (!root || !track || !brands.length) return;
+    const DURATION = 30;        // seconds per loop
+    const DURATION_HOVER = 12;  // seconds per loop while hovered
+    const logo = (b, hidden) => `<li><img src="${b.src}" alt="${hidden ? '' : b.alt}" style="--h:${b.h || 28}px" loading="lazy" decoding="async" draggable="false" /></li>`;
+    // Each group holds the logos twice so a group is always wider than the screen
+    const group = (hidden) => `<ul class="logo-marquee__group"${hidden ? ' aria-hidden="true"' : ''}>${[...brands, ...brands].map((b, i) => logo(b, hidden || i >= brands.length)).join('')}</ul>`;
+    track.innerHTML = group(false) + group(true);
+
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let half = 0, x = 0, speed = 0, target = 0, last = 0, raf = 0, visible = false, hovered = false;
+    const measure = () => {
+      half = track.firstElementChild.getBoundingClientRect().width;
+      if (!half) return;
+      if (!x || x < -half || x >= 0) x = -half;
+      target = half / (hovered ? DURATION_HOVER : DURATION);
+      if (!speed) speed = target;
+    };
+    const frame = (t) => {
+      // Real elapsed time (up to 1s), so the speed stays right even when frames are dropped
+      const dt = last ? Math.min(1, (t - last) / 1000) : 0;
+      last = t;
+      speed += (target - speed) * (1 - Math.exp(-dt / 0.35)); // ease between normal and hover speed
+      x += speed * dt;
+      while (x >= 0) x -= half;
+      track.style.transform = `translate3d(${x.toFixed(2)}px,0,0)`;
+      raf = requestAnimationFrame(frame);
+    };
+    const run = () => {
+      cancelAnimationFrame(raf);
+      raf = 0;
+      last = 0;
+      if (reduced.matches) { root.classList.add('is-static'); track.style.transform = ''; return; }
+      root.classList.remove('is-static');
+      if (visible && half) raf = requestAnimationFrame(frame);
+    };
+    root.addEventListener('pointerenter', () => { hovered = true; target = half / DURATION_HOVER; });
+    root.addEventListener('pointerleave', () => { hovered = false; target = half / DURATION; });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(root);
+    new ResizeObserver(() => { measure(); run(); }).observe(track.firstElementChild);
+    $$('img', track).forEach((img) => img.addEventListener('load', () => { measure(); run(); }, { once: true }));
+    reduced.addEventListener('change', run);
+    measure();
+    run();
+  })();
+
   /* ---------- SEO read more, newsletter, WhatsApp ---------- */
   $('[data-seo-toggle]').addEventListener('click', (e) => {
     const open = $('[data-seo]').classList.toggle('is-open');
@@ -553,15 +709,16 @@
     inp.value = '';
     toast('Welcome to the Auravix Circle ✓');
   });
-  $('[data-wa]').addEventListener('click', (e) => {
+  // Every WhatsApp link (floating bubble, Contact card): opens WhatsApp once CONFIG.whatsapp is set, else the booking screen
+  $$('[data-wa]').forEach((a) => a.addEventListener('click', (e) => {
     if (CONFIG.whatsapp) {
-      e.currentTarget.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hi Auravix! I would like to know more about your bathroom collection.')}`;
-      e.currentTarget.target = '_blank';
+      a.href = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent('Hi Auravix! I would like to know more about your bathroom collection.')}`;
+      a.target = '_blank';
       return;
     }
     e.preventDefault();
     openConsult();
-  });
+  }));
 
   renderWish();
 })();

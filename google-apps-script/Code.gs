@@ -24,6 +24,9 @@ function doPost(e) {
     // Spam trap: the website has a hidden "website" field that people never fill in, but bots do.
     if (data.website) return reply({ ok: true });
 
+    // Contact form messages go to their own tab
+    if (data.type === 'contact') return saveMessage(data);
+
     const problem = validate(data);
     if (problem) return reply({ ok: false, error: problem });
 
@@ -65,6 +68,51 @@ function doPost(e) {
   } finally {
     lock.releaseLock();
   }
+}
+
+/* ---------- Contact form messages -> "Messages" tab ---------- */
+
+const MESSAGES_SHEET = 'Messages';
+const MESSAGE_HEADERS = ['Received at', 'Name', 'Phone', 'Email', 'Interested in', 'Message', 'Status', 'Page'];
+
+function saveMessage(d) {
+  if (String(d.name || '').trim().length < 2) return reply({ ok: false, error: 'Missing name' });
+  if (!/^\+91 ?[6-9]\d{4} ?\d{5}$/.test(String(d.phone || ''))) return reply({ ok: false, error: 'Invalid phone' });
+  const email = String(d.email || '').trim();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) return reply({ ok: false, error: 'Invalid email' });
+  if (String(d.message || '').trim().length < 10) return reply({ ok: false, error: 'Message too short' });
+
+  const book = SpreadsheetApp.getActiveSpreadsheet();
+  const sheet = book.getSheetByName(MESSAGES_SHEET) || book.insertSheet(MESSAGES_SHEET);
+  if (sheet.getLastRow() === 0) {
+    sheet.appendRow(MESSAGE_HEADERS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, MESSAGE_HEADERS.length).setFontWeight('bold').setBackground('#15110d').setFontColor('#e4c9a2');
+    sheet.setColumnWidths(1, MESSAGE_HEADERS.length, 170);
+    sheet.setColumnWidth(6, 380);
+  }
+  sheet.appendRow([
+    new Date(),
+    clean(d.name, 120),
+    clean(d.phone, 20),
+    clean(email, 160),
+    clean(d.topic, 60),
+    clean(d.message, 2000),
+    'New',
+    clean(d.page, 300),
+  ]);
+  const row = sheet.getLastRow();
+  sheet.getRange(row, 1).setNumberFormat('dd mmm yyyy, h:mm am/pm');
+  sheet.getRange(row, 6).setWrap(true);
+
+  if (NOTIFY_EMAIL) {
+    MailApp.sendEmail({
+      to: NOTIFY_EMAIL,
+      subject: `New message from ${d.name} (${d.topic || 'website'})`,
+      body: `Name: ${d.name}\nPhone: ${d.phone}\nEmail: ${email || '-'}\nInterested in: ${d.topic || '-'}\n\n${d.message}`,
+    });
+  }
+  return reply({ ok: true });
 }
 
 /** Visiting the web-app URL in a browser shows this, which is a handy check that the deployment works. */

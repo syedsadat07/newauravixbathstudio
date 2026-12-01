@@ -13,14 +13,6 @@
 </head>
 <body>
 
-  <!-- Announcement bar -->
-  <div class="announce">
-    <div class="announce__track" data-announce>
-      <span>Complimentary design consultation &amp; 4 free tile samples</span>
-      <span>No-cost EMI on renovations</span>
-      <span>Visit our Experience Studios in 4 cities</span>
-    </div>
-  </div>
 
   <!-- Header (centered wordmark, search, icons) -->
   <header class="header" id="header">
@@ -59,7 +51,9 @@
         <a href="#bespoke">Bathroom Renovation</a>
         <a href="#lookbook">Lookbook</a>
         <a href="#studios">Studios</a>
-        <a href="#faq">Help</a>
+        <a href="#blog">Blog</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </div>
     </nav>
     <div class="container searchbar">
@@ -171,6 +165,29 @@
       </div>
     </section>
 
+    <!-- About -->
+    <section class="section about" id="about">
+      <div class="container about__grid">
+        <div class="about__media reveal">
+          <img src="https://images.unsplash.com/photo-1754522711595-84428937b07a?auto=format&fit=crop&w=1100&q=75" alt="A finished Auravix bathroom with stone walls and warm wall lights" loading="lazy" />
+          <p class="about__badge"><b>Design · Supply · Build</b><span>One studio, one team</span></p>
+        </div>
+        <div class="about__copy">
+          <p class="kicker">About Auravix</p>
+          <h2>We design bathrooms the way you’ll live in them</h2>
+          <p>Auravix Bath Studio began with a simple frustration. Renovating a bathroom usually means a tile shop, a plumber, an electrician and a contractor who rarely speak to each other, and you end up managing all of them. We brought everything under one roof: a design studio, a curated collection of tiles and decorative lights, and our own installation crew.</p>
+          <p>A bathroom is the room you use most and usually plan last. We start with how you actually use it: the weekday rush, the long Sunday soak, the soft light you want at midnight. Then we choose surfaces and lighting that suit that rhythm, and that hold up to steam, hard water and the monsoon.</p>
+          <ul class="values">
+            <li><span>01</span><b>Design first</b><p>Every project starts with a measured plan and a 3D view, so you see the room before a tile is cut.</p></li>
+            <li><span>02</span><b>One accountable team</b><p>Designers, tilers and electricians work together, with one project manager and one number to call.</p></li>
+            <li><span>03</span><b>Honest materials</b><p>We only stock tiles and lights rated for wet rooms, and we explain what scratches, what stains and what lasts.</p></li>
+            <li><span>04</span><b>Built to last</b><p>Waterproofing is tested before tiling, and every renovation comes with a written workmanship warranty.</p></li>
+          </ul>
+          <button class="water-btn water-gold" data-water data-water-shape="rounded" data-open-consult>Book a Slot</button>
+        </div>
+      </div>
+    </section>
+
     <!-- Lookbook -->
     <section class="section" id="lookbook">
       <div class="container">
@@ -216,22 +233,24 @@
       </div>
     </section>
 
+    <!-- Blog / Journal (articles live in AVX.posts in js/data.js; each opens in the reader below) -->
+    <section class="section section--soft" id="blog">
+      <div class="container">
+        <header class="title">
+          <h2>The Auravix Journal</h2>
+          <p>Notes from our studio on materials, light and planning a renovation that goes smoothly.</p>
+        </header>
+        <div class="posts" data-posts></div>
+      </div>
+    </section>
+
     <!-- Featured / brands -->
-    <!-- Infinite marquee: the track holds two identical groups and slides left by exactly one group, so the loop is seamless.
-         Each group lists the brands twice so it is always wider than the screen. Pauses on hover; static under reduced motion. -->
+    <!-- Logo marquee (vanilla port of LogoMarquee): built by js/main.js from AVX.brands.
+         Moves left-to-right, speeds up on hover, fades at the edges; static and centred under reduced motion. -->
     <section class="brands" aria-label="Brands we work with">
       <p>Featuring fixtures &amp; finishes from</p>
-      <div class="marquee">
-        <div class="marquee__track">
-          <ul class="marquee__group">
-            <li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li>
-            <li aria-hidden="true">Jaquar</li><li aria-hidden="true">Kohler</li><li aria-hidden="true">Grohe</li><li aria-hidden="true">Kajaria</li><li aria-hidden="true">Hansgrohe</li><li aria-hidden="true">Somany</li>
-          </ul>
-          <ul class="marquee__group" aria-hidden="true">
-            <li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li>
-            <li>Jaquar</li><li>Kohler</li><li>Grohe</li><li>Kajaria</li><li>Hansgrohe</li><li>Somany</li>
-          </ul>
-        </div>
+      <div class="logo-marquee" data-logo-marquee>
+        <div class="logo-marquee__track" data-logo-track></div>
       </div>
     </section>
 
@@ -246,6 +265,85 @@
         <details><summary>Are your lights safe for bathrooms?</summary><p>All bathroom lights we sell are IP44 or higher and are installed by certified electricians to bathroom zone guidelines.</p></details>
         <details><summary>Do you offer free samples?</summary><p>Yes. Choose up to 4 tile samples, delivered free with any consultation booking.</p></details>
         <details><summary>Which cities do you serve?</summary><p>We renovate in Bengaluru, Mumbai, Hyderabad and Delhi NCR, and deliver tiles and lighting across India.</p></details>
+      </div>
+    </section>
+
+    <!-- Contact (messages go to the "Messages" tab of the Google Sheet, via the same Apps Script web app) -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <header class="title">
+          <h2>Get in Touch</h2>
+          <p>Questions about a tile, a light or a full renovation? Send us a note and a designer will get back to you, usually the same day.</p>
+        </header>
+        <div class="contact__grid">
+          <div class="contact__cards">
+            <!-- Replace the phone number and email below with your real ones -->
+            <a class="ccard" href="tel:+910000000000">
+              <span class="ccard__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.8 4.4-2.3 1.4a11 11 0 0 0 6.2 6.2l1.4-2.3L20 15.5V19a1.5 1.5 0 0 1-1.6 1.5A16.5 16.5 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/></svg></span>
+              <span><b>Call the studio</b><small>+91 00000 00000 · Daily, 10am – 8pm</small></span>
+            </a>
+            <a class="ccard" href="mailto:hello@auravixbathstudio.com">
+              <span class="ccard__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg></span>
+              <span><b>Email us</b><small>hello@auravixbathstudio.com</small></span>
+            </a>
+            <a class="ccard" href="#" data-wa>
+              <span class="ccard__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 0 1-11.8 7L4 20l1-4.1A8 8 0 1 1 20 12z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1-1.2 1.6.7-.4 1.6c-3.6.2-7.1-3.3-6.9-6.9l1.6-.4.7 1.6z"/></svg></span>
+              <span><b>WhatsApp a designer</b><small>Quick questions, photos of your space</small></span>
+            </a>
+            <a class="ccard" href="#studios">
+              <span class="ccard__icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+              <span><b>Visit a studio</b><small>Bengaluru · Mumbai · Hyderabad · Delhi NCR</small></span>
+            </a>
+          </div>
+
+          <form class="contact__form" data-contact-form novalidate>
+            <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+            <div class="bfield-grid">
+              <label class="bfield">
+                <span>Name <i aria-hidden="true">*</i></span>
+                <span class="bfield__box"><input name="name" autocomplete="name" placeholder="Your name" required /></span>
+                <em class="bfield__err">Please enter your name</em>
+              </label>
+              <label class="bfield">
+                <span>Phone <i aria-hidden="true">*</i></span>
+                <span class="bfield__box"><b>+91</b><input name="phone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel-national" placeholder="98765 43210" required /></span>
+                <em class="bfield__err">Enter a valid 10-digit mobile number</em>
+              </label>
+            </div>
+            <div class="bfield-grid">
+              <label class="bfield">
+                <span>Email</span>
+                <span class="bfield__box"><input name="email" type="email" autocomplete="email" placeholder="you@example.com" /></span>
+                <em class="bfield__err">Enter a valid email address</em>
+              </label>
+              <label class="bfield">
+                <span>I’m interested in</span>
+                <span class="bfield__box">
+                  <select name="topic">
+                    <option>Full bathroom renovation</option>
+                    <option>Tiles</option>
+                    <option>Decorative lights</option>
+                    <option>Visiting a studio</option>
+                    <option>Something else</option>
+                  </select>
+                </span>
+              </label>
+            </div>
+            <label class="bfield">
+              <span>Message <i aria-hidden="true">*</i></span>
+              <span class="bfield__box bfield__box--area"><textarea name="message" rows="5" placeholder="Tell us a little about your space and what you have in mind" required></textarea></span>
+              <em class="bfield__err">Please write a short message (at least 10 characters)</em>
+            </label>
+            <button class="water-btn water-gold water-block" type="submit" data-water data-water-shape="rounded" data-contact-send>Send Message</button>
+            <p class="booking__fine">We reply within one working day. Your details are only used to answer you.</p>
+            <div class="contact__done" data-contact-done hidden>
+              <div class="done__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+              <h3 tabindex="-1" data-contact-done-title>Message sent</h3>
+              <p class="muted" data-contact-done-text>Thank you. A designer will get back to you shortly.</p>
+              <button class="link" type="button" data-contact-again>Send another message</button>
+            </div>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -280,7 +378,7 @@
       </div>
       <div><h4>Shop</h4><a href="#shop" data-jump-cat="tiles">Tiles</a><a href="#shop" data-jump-cat="lights">Decorative Lights</a></div>
       <div><h4>Services</h4><a href="#bespoke">Bathroom Renovation</a><a href="#process">How We Work</a><a href="#lookbook">Lookbook</a></div>
-      <div><h4>Help</h4><a href="#studios">Find a Studio</a><a href="#faq">FAQs</a><button class="link link--light" data-open-consult>Book a Slot</button></div>
+      <div><h4>Studio</h4><a href="#about">About Us</a><a href="#blog">Journal</a><a href="#contact">Contact</a><a href="#studios">Find a Studio</a><a href="#faq">FAQs</a><button class="link link--light" data-open-consult>Book a Slot</button></div>
     </div>
     <div class="container footer__base">
       <span>© 2026 Auravix Bath Studio</span>
@@ -304,7 +402,10 @@
         <a href="#bespoke">Bathroom Renovation</a>
         <a href="#lookbook">Lookbook</a>
         <a href="#studios">Studios</a>
-        <a href="#faq">Help</a>
+        <a href="#blog">Blog</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="#faq">FAQs</a>
       </nav>
       <footer><button class="water-cta water-gold water-block" data-water data-water-shape="rounded" data-open-consult>Book a Slot</button></footer>
     </div>
@@ -341,6 +442,24 @@
         </div>
       </div>
     </div>
+  </div>
+
+  <!-- Journal article reader -->
+  <div class="modal" id="article" role="dialog" aria-modal="true" aria-labelledby="article-title" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__panel article">
+      <button class="modal__x" aria-label="Close article" data-close>✕</button>
+      <img class="article__img" data-article-img alt="" />
+      <div class="article__body">
+        <p class="kicker" data-article-meta></p>
+        <h2 id="article-title" data-article-title></h2>
+        <div class="article__content" data-article-content></div>
+        <div class="article__cta">
+          <p><b>Planning your own bathroom?</b> Book a free 60-minute consultation with an Auravix designer.</p>
+          <button class="water-btn water-gold" data-water data-water-shape="rounded" data-open-consult>Book a Slot</button>
+        </div>
+      </div>
+    </article>
   </div>
 
   <!-- Book Your Slot: opens from every [data-open-consult] button ("Book a Slot") -->
